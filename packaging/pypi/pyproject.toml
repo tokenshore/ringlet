@@ -28,8 +28,8 @@ requires-python = ">=3.8"
 [project.urls]
 Homepage = "https://ringlet.neullabs.com"
 Documentation = "https://docs.neullabs.com/ringlet"
-Repository = "https://github.com/neul-labs/ringlet"
-Issues = "https://github.com/neul-labs/ringlet/issues"
+Repository = "https://github.com/tokenshore/ringlet"
+Issues = "https://github.com/tokenshore/ringlet/issues"
 
 [project.scripts]
 ringlet = "ringlet:main"

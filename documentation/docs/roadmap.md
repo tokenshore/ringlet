@@ -58,4 +58,4 @@ Features for larger organizations with compliance requirements:
 
 ## Influence the Roadmap
 
-Have a feature request or use case that isn't listed here? [Open an issue](https://github.com/neul-labs/ringlet/issues) and let us know what you need.
+Have a feature request or use case that isn't listed here? [Open an issue](https://github.com/tokenshore/ringlet/issues) and let us know what you need.

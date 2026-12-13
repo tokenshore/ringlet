@@ -1,8 +1,8 @@
 site_name: Ringlet Documentation
 site_description: CLI orchestrator for coding agents - manage multiple AI coding assistants with isolated profiles
 site_url: https://docs.neullabs.com/ringlet/
-repo_url: https://github.com/neul-labs/ringlet
-repo_name: neul-labs/ringlet
+repo_url: https://github.com/tokenshore/ringlet
+repo_name: tokenshore/ringlet
 edit_uri: edit/main/documentation/docs/
 
 theme:
@@ -95,7 +95,7 @@ plugins:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/neul-labs/ringlet
+      link: https://github.com/tokenshore/ringlet
   generator: false
 
 extra_css:

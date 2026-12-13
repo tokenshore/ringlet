@@ -56,7 +56,7 @@ Feature suggestions are welcome! Open an issue with:
 ### Clone and Build
 
 ```bash
-git clone https://github.com/neul-labs/ringlet.git
+git clone https://github.com/tokenshore/ringlet.git
 cd ringlet
 cargo build
 ```

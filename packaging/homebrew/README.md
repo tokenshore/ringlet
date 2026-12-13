@@ -1,7 +1,7 @@
 # ringlet (Homebrew)
 
 [![Homebrew](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fneul-labs%2Fhomebrew-ringlet%2Fmain%2FFormula%2Fringlet.rb&query=%24.version&prefix=v&label=homebrew)](https://github.com/neul-labs/homebrew-ringlet)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/neul-labs/ringlet/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/tokenshore/ringlet/blob/main/LICENSE)
 
 > **One CLI to orchestrate all your coding agents.**
 
@@ -11,7 +11,7 @@ Ringlet is a cross-platform orchestrator for CLI-based coding agents. It unifies
 
 ```bash
 # Add the tap
-brew tap neul-labs/ringlet
+brew tap tokenshore/ringlet
 
 # Install ringlet
 brew install ringlet
@@ -20,7 +20,7 @@ brew install ringlet
 Or in one line:
 
 ```bash
-brew install neul-labs/ringlet/ringlet
+brew install tokenshore/ringlet/ringlet
 ```
 
 ## Quick Start
@@ -67,8 +67,8 @@ If you work across multiple AI coding agents, you know the pain of scattered con
 
 ## Documentation
 
-For full documentation, visit: https://github.com/neul-labs/ringlet
+For full documentation, visit: https://github.com/tokenshore/ringlet
 
 ## License
 
-MIT License — see [LICENSE](https://github.com/neul-labs/ringlet/blob/main/LICENSE)
+MIT License — see [LICENSE](https://github.com/tokenshore/ringlet/blob/main/LICENSE)

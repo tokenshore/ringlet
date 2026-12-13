@@ -4,8 +4,8 @@
 [project]
 name = "ringlet"
 binaries = ["ringlet"]
-repository = "neul-labs/ringlet"
-homepage = "https://github.com/neul-labs/ringlet"
+repository = "tokenshore/ringlet"
+homepage = "https://github.com/tokenshore/ringlet"
 description = "CLI orchestrator for coding agents"
 license = "MIT"
 
