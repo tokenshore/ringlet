@@ -93,10 +93,9 @@ Full docs at **[docs.neullabs.com/ringlet](https://docs.neullabs.com/ringlet)**
 
 Open an issue for design discussions before implementing major features. See the [contribution guide](https://docs.neullabs.com/ringlet/contributing) for details.
 
-## Part of the tokenshore software factory
+## Related projects
 
-ringlet sets up the engines the factory's personas run on. See [tokenshore/factory](https://github.com/tokenshore/factory) for how
-the parts fit together.
+ringlet stands on its own: nothing here requires any other project. It is maintained in the [tokenshore](https://github.com/tokenshore) organization alongside other tools for building software with AI agents.
 
 ## License
 
