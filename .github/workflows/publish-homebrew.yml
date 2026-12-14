@@ -41,7 +41,7 @@ jobs:
       - name: Update Homebrew tap repository
         uses: dmnemec/copy_file_to_another_repo_action@main
         env:
-          API_TOKEN_GITHUB: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          API_TOKEN_GITHUB: ${{ (secrets.PACKAGE_REPOS_TOKEN || secrets.HOMEBREW_TAP_TOKEN) }}
         with:
           source_file: 'ringlet.rb'
           destination_repo: 'neul-labs/homebrew-ringlet'
