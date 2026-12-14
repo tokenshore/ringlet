@@ -11,7 +11,7 @@ The easiest way to install Ringlet is using our install script:
 === "Linux/macOS"
 
     ```bash
-    curl -fsSL https://raw.githubusercontent.com/neul-labs/ringlet/main/install.sh | bash
+    curl -fsSL https://raw.githubusercontent.com/tokenshore/ringlet/main/install.sh | bash
     ```
 
 This will:
@@ -31,10 +31,10 @@ Download the latest release directly:
 
 | Platform | Architecture | Download |
 |----------|--------------|----------|
-| Linux | x86_64 | [ringlet-linux-x64](https://github.com/neul-labs/ringlet/releases/latest) |
-| Linux | arm64 | [ringlet-linux-arm64](https://github.com/neul-labs/ringlet/releases/latest) |
-| macOS | x86_64 | [ringlet-darwin-x64](https://github.com/neul-labs/ringlet/releases/latest) |
-| macOS | Apple Silicon | [ringlet-darwin-arm64](https://github.com/neul-labs/ringlet/releases/latest) |
+| Linux | x86_64 | [ringlet-linux-x64](https://github.com/tokenshore/ringlet/releases/latest) |
+| Linux | arm64 | [ringlet-linux-arm64](https://github.com/tokenshore/ringlet/releases/latest) |
+| macOS | x86_64 | [ringlet-darwin-x64](https://github.com/tokenshore/ringlet/releases/latest) |
+| macOS | Apple Silicon | [ringlet-darwin-arm64](https://github.com/tokenshore/ringlet/releases/latest) |
 
 After downloading:
 
@@ -55,10 +55,10 @@ Build from source using Cargo:
 
 ```bash
 # Install from git
-cargo install --git https://github.com/neul-labs/ringlet ringlet
+cargo install --git https://github.com/tokenshore/ringlet ringlet
 
 # Or clone and build
-git clone https://github.com/neul-labs/ringlet
+git clone https://github.com/tokenshore/ringlet
 cd ringlet
 cargo build --release
 cp target/release/ringlet ~/.local/bin/

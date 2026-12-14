@@ -30,7 +30,7 @@ If you want to dive right in:
 
 ```bash
 # 1. Install Ringlet
-curl -fsSL https://raw.githubusercontent.com/neul-labs/ringlet/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/tokenshore/ringlet/main/install.sh | bash
 
 # 2. Create a profile
 ringlet profiles create claude my-project --provider anthropic

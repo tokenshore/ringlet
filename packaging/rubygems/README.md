@@ -1,7 +1,7 @@
 # ringlet-cli
 
 [![Gem Version](https://img.shields.io/gem/v/ringlet-cli)](https://rubygems.org/gems/ringlet-cli)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/neul-labs/ringlet/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/tokenshore/ringlet/blob/main/LICENSE)
 [![Ruby 2.7+](https://img.shields.io/badge/ruby-%3E%3D2.7-red.svg)](https://www.ruby-lang.org/)
 
 > **One CLI to orchestrate all your coding agents.**
@@ -65,8 +65,8 @@ If you work across multiple AI coding agents, you know the pain of scattered con
 
 ## Documentation
 
-For full documentation, visit: https://github.com/neul-labs/ringlet
+For full documentation, visit: https://github.com/tokenshore/ringlet
 
 ## License
 
-MIT License — see [LICENSE](https://github.com/neul-labs/ringlet/blob/main/LICENSE)
+MIT License — see [LICENSE](https://github.com/tokenshore/ringlet/blob/main/LICENSE)

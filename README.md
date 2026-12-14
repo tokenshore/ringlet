@@ -1,6 +1,6 @@
 # ringlet
 
-[![CI](https://github.com/neul-labs/ringlet/actions/workflows/ci.yml/badge.svg)](https://github.com/neul-labs/ringlet/actions/workflows/ci.yml)
+[![CI](https://github.com/tokenshore/ringlet/actions/workflows/ci.yml/badge.svg)](https://github.com/tokenshore/ringlet/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/ringlet.svg)](https://crates.io/crates/ringlet)
 [![Docs](https://img.shields.io/badge/docs-neullabs.com-blue)](https://docs.neullabs.com/ringlet)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -9,7 +9,7 @@
 
 **Manage every coding agent from one CLI — with isolated profiles, cost control, and security built in.**
 
-**[Site](https://ringlet.neullabs.com) · [Docs](https://docs.neullabs.com/ringlet) · [Repository](https://github.com/neul-labs/ringlet)**
+**[Site](https://ringlet.neullabs.com) · [Docs](https://docs.neullabs.com/ringlet) · [Repository](https://github.com/tokenshore/ringlet)**
 
 ## Why ringlet?
 
@@ -22,7 +22,7 @@
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/neul-labs/ringlet/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/tokenshore/ringlet/main/install.sh | sh
 ```
 
 Or with Cargo:
@@ -93,6 +93,10 @@ Full docs at **[docs.neullabs.com/ringlet](https://docs.neullabs.com/ringlet)**
 
 Open an issue for design discussions before implementing major features. See the [contribution guide](https://docs.neullabs.com/ringlet/contributing) for details.
 
+## Related projects
+
+ringlet stands on its own: nothing here requires any other project. It is maintained in the [tokenshore](https://github.com/tokenshore) organization alongside other tools for building software with AI agents.
+
 ## License
 
 MIT — see [LICENSE](LICENSE)
@@ -103,9 +107,9 @@ Ringlet is part of the Neul Labs orchestration toolchain:
 
 | Project | Description |
 |---------|-------------|
-| [brat](https://github.com/neul-labs/brat) | Multi-agent harness for AI coding tools — crash-safe state, parallel execution. |
+| [brat](https://github.com/tokenshore/brat) | Multi-agent harness for AI coding tools — crash-safe state, parallel execution. |
 | [fastworker](https://github.com/neul-labs/fastworker) | Background tasks in Python with zero infrastructure — no Redis, no RabbitMQ. |
 | [m9m](https://github.com/neul-labs/m9m) | The n8n alternative without the bugs — one Go binary. |
-| [conductor](https://github.com/neul-labs/conductor) | Multi-agent CLI orchestrator for AI coding agents. |
+| [conductor](https://github.com/tokenshore/conductor) | Multi-agent CLI orchestrator for AI coding agents. |
 
 Learn more at [neullabs.com](https://www.neullabs.com).

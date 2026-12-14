@@ -14,7 +14,7 @@
                  InstallScope="perMachine"
                  Description="Ringlet {{VERSION}} - CLI orchestrator for coding agents"
                  Manufacturer="{{MANUFACTURER}}"
-                 Comments="https://github.com/neul-labs/ringlet" />
+                 Comments="https://github.com/tokenshore/ringlet" />
 
         <!-- Upgrade handling -->
         <MajorUpgrade DowngradeErrorMessage="A newer version of Ringlet is already installed."
@@ -72,7 +72,7 @@
         <!-- Custom icon for Add/Remove Programs -->
         <Icon Id="icon.ico" SourceFile="ringlet.ico" />
         <Property Id="ARPPRODUCTICON" Value="icon.ico" />
-        <Property Id="ARPHELPLINK" Value="https://github.com/neul-labs/ringlet" />
+        <Property Id="ARPHELPLINK" Value="https://github.com/tokenshore/ringlet" />
         <Property Id="ARPURLINFOABOUT" Value="https://docs.neullabs.com/ringlet" />
 
     </Product>

@@ -1,7 +1,7 @@
 # ringlet (Windows MSI Installer)
 
-[![Windows installer](https://img.shields.io/badge/windows-MSI-blue.svg)](https://github.com/neul-labs/ringlet/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/neul-labs/ringlet/blob/main/LICENSE)
+[![Windows installer](https://img.shields.io/badge/windows-MSI-blue.svg)](https://github.com/tokenshore/ringlet/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/tokenshore/ringlet/blob/main/LICENSE)
 
 > **One CLI to orchestrate all your coding agents.**
 
@@ -11,7 +11,7 @@ Ringlet is a cross-platform orchestrator for CLI-based coding agents. It unifies
 
 ### From MSI release
 
-Download the latest `.msi` from the [releases page](https://github.com/neul-labs/ringlet/releases) and double-click to install, or run from PowerShell:
+Download the latest `.msi` from the [releases page](https://github.com/tokenshore/ringlet/releases) and double-click to install, or run from PowerShell:
 
 ```powershell
 msiexec /i ringlet-x64.msi /quiet
@@ -67,8 +67,8 @@ If you work across multiple AI coding agents, you know the pain of scattered con
 
 ## Documentation
 
-For full documentation, visit: https://github.com/neul-labs/ringlet
+For full documentation, visit: https://github.com/tokenshore/ringlet
 
 ## License
 
-MIT License — see [LICENSE](https://github.com/neul-labs/ringlet/blob/main/LICENSE)
+MIT License — see [LICENSE](https://github.com/tokenshore/ringlet/blob/main/LICENSE)

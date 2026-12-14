@@ -1,7 +1,7 @@
 # ringlet (Debian / Ubuntu)
 
-[![Debian package](https://img.shields.io/badge/debian-package-blue.svg)](https://github.com/neul-labs/ringlet/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/neul-labs/ringlet/blob/main/LICENSE)
+[![Debian package](https://img.shields.io/badge/debian-package-blue.svg)](https://github.com/tokenshore/ringlet/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/tokenshore/ringlet/blob/main/LICENSE)
 
 > **One CLI to orchestrate all your coding agents.**
 
@@ -11,7 +11,7 @@ Ringlet is a cross-platform orchestrator for CLI-based coding agents. It unifies
 
 ### From .deb release
 
-Download the latest `.deb` from the [releases page](https://github.com/neul-labs/ringlet/releases) and install:
+Download the latest `.deb` from the [releases page](https://github.com/tokenshore/ringlet/releases) and install:
 
 ```bash
 sudo dpkg -i ringlet_*.deb
@@ -22,7 +22,7 @@ sudo apt-get install -f  # fix any missing dependencies
 
 ```bash
 # Add the repository (instructions will be provided once available)
-# sudo add-apt-repository ppa:neul-labs/ringlet
+# sudo add-apt-repository ppa:tokenshore/ringlet
 # sudo apt update
 # sudo apt install ringlet
 ```
@@ -71,8 +71,8 @@ If you work across multiple AI coding agents, you know the pain of scattered con
 
 ## Documentation
 
-For full documentation, visit: https://github.com/neul-labs/ringlet
+For full documentation, visit: https://github.com/tokenshore/ringlet
 
 ## License
 
-MIT License — see [LICENSE](https://github.com/neul-labs/ringlet/blob/main/LICENSE)
+MIT License — see [LICENSE](https://github.com/tokenshore/ringlet/blob/main/LICENSE)

@@ -518,7 +518,7 @@ If you're still stuck:
    ```
 
 3. **Report issues:**
-   [https://github.com/neul-labs/ringlet/issues](https://github.com/neul-labs/ringlet/issues)
+   [https://github.com/tokenshore/ringlet/issues](https://github.com/tokenshore/ringlet/issues)
 
 4. **Include in bug reports:**
    - Ringlet version (`ringlet --version`)

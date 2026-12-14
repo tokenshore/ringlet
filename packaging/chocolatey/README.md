@@ -1,7 +1,7 @@
 # ringlet (Chocolatey)
 
 [![Chocolatey Version](https://img.shields.io/chocolatey/v/ringlet)](https://community.chocolatey.org/packages/ringlet)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/neul-labs/ringlet/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/tokenshore/ringlet/blob/main/LICENSE)
 
 > **One CLI to orchestrate all your coding agents.**
 
@@ -57,8 +57,8 @@ If you work across multiple AI coding agents, you know the pain of scattered con
 
 ## Documentation
 
-For full documentation, visit: https://github.com/neul-labs/ringlet
+For full documentation, visit: https://github.com/tokenshore/ringlet
 
 ## License
 
-MIT License — see [LICENSE](https://github.com/neul-labs/ringlet/blob/main/LICENSE)
+MIT License — see [LICENSE](https://github.com/tokenshore/ringlet/blob/main/LICENSE)

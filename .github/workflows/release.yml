@@ -118,13 +118,13 @@ jobs:
 
           ### Quick Install (Linux/macOS)
           \`\`\`bash
-          curl -fsSL https://raw.githubusercontent.com/neul-labs/ringlet/main/install.sh | bash
+          curl -fsSL https://raw.githubusercontent.com/tokenshore/ringlet/main/install.sh | bash
           \`\`\`
 
           ### Package Managers
           - **Cargo**: \`cargo install ringlet\`
           - **npm**: \`npm install -g ringlet-cli\`
-          - **Homebrew**: \`brew install neul-labs/ringlet/ringlet\`
+          - **Homebrew**: \`brew install tokenshore/ringlet/ringlet\`
           - **pip**: \`pip install ringlet-cli\`
           - **gem**: \`gem install ringlet-cli\`
           - **Chocolatey**: \`choco install ringlet\`

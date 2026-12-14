@@ -7,7 +7,7 @@ require 'zlib'
 
 module Ringlet
   VERSION = '0.1.0'
-  GITHUB_REPO = 'neul-labs/ringlet'
+  GITHUB_REPO = 'tokenshore/ringlet'
 
   class << self
     def binary_dir

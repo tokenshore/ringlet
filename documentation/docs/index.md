@@ -20,7 +20,7 @@ Ringlet gives you a single interface for all your AI coding agents. Instead of j
 === "Linux/macOS"
 
     ```bash
-    curl -fsSL https://raw.githubusercontent.com/neul-labs/ringlet/main/install.sh | bash
+    curl -fsSL https://raw.githubusercontent.com/tokenshore/ringlet/main/install.sh | bash
     ```
 
 === "Cargo"
@@ -32,7 +32,7 @@ Ringlet gives you a single interface for all your AI coding agents. Instead of j
 === "From Source"
 
     ```bash
-    git clone https://github.com/neul-labs/ringlet
+    git clone https://github.com/tokenshore/ringlet
     cd ringlet
     cargo build --release
     ```
@@ -146,7 +146,7 @@ ringlet usage
 ## Getting Help
 
 - **Documentation**: You're reading it!
-- **GitHub Issues**: [Report bugs or request features](https://github.com/neul-labs/ringlet/issues)
+- **GitHub Issues**: [Report bugs or request features](https://github.com/tokenshore/ringlet/issues)
 - **CLI Help**: Run `ringlet --help` or `ringlet <command> --help`
 
 ---
