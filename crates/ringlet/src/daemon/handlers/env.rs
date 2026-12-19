@@ -11,7 +11,7 @@ use tracing::info;
 pub async fn setup(alias: &str, task: &str, state: &ServerState) -> Response {
     let prepared = match prepare_execution_context(alias, &[], state, false, false).await {
         Ok(prepared) => prepared,
-        Err(response) => return response,
+        Err(response) => return *response,
     };
 
     let agent_registry = state.agent_registry.lock().await;

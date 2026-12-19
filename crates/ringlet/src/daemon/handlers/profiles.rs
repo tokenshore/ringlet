@@ -167,7 +167,7 @@ pub async fn inspect(alias: &str, state: &ServerState) -> Response {
 pub async fn run(alias: &str, args: &[String], state: &ServerState) -> Response {
     let prepared = match prepare_execution_context(alias, args, state, true, true).await {
         Ok(prepared) => prepared,
-        Err(response) => return response,
+        Err(response) => return *response,
     };
 
     let profile = prepared.profile;
@@ -297,20 +297,20 @@ pub(crate) async fn prepare_execution_context(
     state: &ServerState,
     mark_used: bool,
     start_proxy: bool,
-) -> Result<PreparedProfileExecution, Response> {
+) -> Result<PreparedProfileExecution, Box<Response>> {
     let profile = match state.profile_store.get(alias) {
         Ok(Some(p)) => p,
         Ok(None) => {
-            return Err(Response::error(
+            return Err(Box::new(Response::error(
                 error_codes::PROFILE_NOT_FOUND,
                 format!("Profile not found: {}", alias),
-            ));
+            )));
         }
         Err(e) => {
-            return Err(Response::error(
+            return Err(Box::new(Response::error(
                 error_codes::INTERNAL_ERROR,
                 format!("Failed to read profile: {}", e),
-            ));
+            )));
         }
     };
 
@@ -320,10 +320,10 @@ pub(crate) async fn prepare_execution_context(
     let agent = match agent_registry.get(&profile.agent_id) {
         Some(a) => a.clone(),
         None => {
-            return Err(Response::error(
+            return Err(Box::new(Response::error(
                 error_codes::AGENT_NOT_FOUND,
                 format!("Agent not found: {}", profile.agent_id),
-            ));
+            )));
         }
     };
     drop(agent_registry);
@@ -331,10 +331,10 @@ pub(crate) async fn prepare_execution_context(
     let provider = match state.provider_registry.get(&profile.provider_id) {
         Some(p) => p.clone(),
         None => {
-            return Err(Response::error(
+            return Err(Box::new(Response::error(
                 error_codes::PROVIDER_NOT_FOUND,
                 format!("Provider not found: {}", profile.provider_id),
-            ));
+            )));
         }
     };
 
@@ -342,10 +342,10 @@ pub(crate) async fn prepare_execution_context(
         match state.secret_store.get_api_key(alias) {
             Ok(key) => key,
             Err(e) => {
-                return Err(Response::error(
+                return Err(Box::new(Response::error(
                     error_codes::INTERNAL_ERROR,
                     format!("Failed to retrieve API key: {}", e),
-                ));
+                )));
             }
         }
     } else {
@@ -365,10 +365,10 @@ pub(crate) async fn prepare_execution_context(
                         Some(format!("http://127.0.0.1:{}", port))
                     }
                     Err(e) => {
-                        return Err(Response::error(
+                        return Err(Box::new(Response::error(
                             error_codes::EXECUTION_ERROR,
                             format!("Failed to start proxy: {}", e),
-                        ));
+                        )));
                     }
                 }
             } else {
@@ -396,10 +396,10 @@ pub(crate) async fn prepare_execution_context(
 
             Ok(PreparedProfileExecution { profile, context })
         }
-        Err(e) => Err(Response::error(
+        Err(e) => Err(Box::new(Response::error(
             error_codes::EXECUTION_ERROR,
             format!("Failed to prepare profile: {}", e),
-        )),
+        ))),
     }
 }
 
@@ -441,7 +441,7 @@ pub async fn prepare(alias: &str, args: &[String], state: &ServerState) -> Respo
             context.run_id = Some(run_id);
             Response::ExecutionContext(context)
         }
-        Err(response) => response,
+        Err(response) => *response,
     }
 }
 
@@ -581,6 +581,6 @@ pub async fn env(alias: &str, state: &ServerState) -> Response {
             env.retain(|key, _| !is_sensitive_key(key));
             Response::Env(env)
         }
-        Err(response) => response,
+        Err(response) => *response,
     }
 }
