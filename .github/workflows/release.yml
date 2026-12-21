@@ -10,6 +10,9 @@ on:
         required: false
         default: 'false'
 
+permissions:
+  contents: read
+
 jobs:
   check-version:
     name: Check Version Change
@@ -19,8 +22,9 @@ jobs:
       version: ${{ steps.check.outputs.version }}
       previous_version: ${{ steps.check.outputs.previous_version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Get current version from Cargo.toml
@@ -75,12 +79,13 @@ jobs:
     outputs:
       release_url: ${{ steps.create.outputs.url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           path: artifacts
 
@@ -95,24 +100,26 @@ jobs:
           sha256sum * > checksums.txt
           cat checksums.txt
 
+      # The release notes start with the matching "## [X.Y.Z]" section of CHANGELOG.md.
+      # If it is missing, this job fails and the publish jobs after it don't run.
       - name: Generate changelog
         id: changelog
+        env:
+          VERSION: ${{ needs.check-version.outputs.version }}
         run: |
-          PREV_TAG="v${{ needs.check-version.outputs.previous_version }}"
-          VERSION="${{ needs.check-version.outputs.version }}"
-
-          # Generate changelog from commits since last release
-          if git rev-parse "$PREV_TAG" >/dev/null 2>&1; then
-            CHANGELOG=$(git log "$PREV_TAG"..HEAD --pretty=format:"- %s" --no-merges)
-          else
-            CHANGELOG=$(git log --pretty=format:"- %s" --no-merges -20)
+          awk -v v="$VERSION" '
+            /^## \[/ { if (found) exit; if (index($0, "[" v "]")) { found=1; next } }
+            found && /^\[[^]]+\]: / { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::CHANGELOG.md has no '## [$VERSION]' section"
+            exit 1
           fi
 
-          # Write changelog to file
-          cat > changelog.md << EOF
-          ## What's Changed
-
-          $CHANGELOG
+          # Append installation instructions to the changelog section
+          cp notes.md changelog.md
+          cat >> changelog.md << EOF
 
           ## Installation
 
@@ -136,11 +143,12 @@ jobs:
 
       - name: Create Release
         id: create
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           tag_name: v${{ needs.check-version.outputs.version }}
           name: ringlet v${{ needs.check-version.outputs.version }}
           body_path: changelog.md
+          generate_release_notes: true
           files: release/*
           draft: false
           prerelease: false

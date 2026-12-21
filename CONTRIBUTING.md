@@ -91,6 +91,12 @@ ringlet/
 - Add doc comments to public APIs
 - Keep the README up to date
 
+## Releasing
+
+1. Move the `## [Unreleased]` entries in `CHANGELOG.md` into a new `## [X.Y.Z] - YYYY-MM-DD` section and update the compare links at the bottom.
+2. Bump the workspace version in `Cargo.toml` and merge to `main`.
+3. The release workflow sees the new version, builds the binaries, and creates the `vX.Y.Z` tag and GitHub Release with that changelog section as its notes, then publishes to the package registries. If the section is missing, the release job fails and nothing is published.
+
 ## Getting Help
 
 If you have questions:
