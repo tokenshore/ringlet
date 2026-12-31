@@ -37,7 +37,7 @@ pub async fn create_profile_session(
 ) -> Result<CreatedTerminalSession, String> {
     let prepared = prepare_execution_context(profile_alias, args, state, true, true)
         .await
-        .map_err(|response| match response {
+        .map_err(|response| match *response {
             ringlet_core::Response::Error { message, .. } => message,
             _ => "Unexpected response type".to_string(),
         })?;

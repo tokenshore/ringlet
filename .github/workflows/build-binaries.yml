@@ -28,7 +28,7 @@ jobs:
           - os: macos-15-intel
             target: x86_64-apple-darwin
             artifact_name: ringlet-darwin-x64
-          - os: macos-14
+          - os: macos-15
             target: aarch64-apple-darwin
             artifact_name: ringlet-darwin-arm64
           - os: windows-latest
