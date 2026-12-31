@@ -291,6 +291,7 @@ pub(crate) struct PreparedProfileExecution {
 }
 
 /// Build a prepared execution context for a profile.
+#[allow(clippy::result_large_err)] // the Err is a ready-to-send Response, built once per call
 pub(crate) async fn prepare_execution_context(
     alias: &str,
     args: &[String],
