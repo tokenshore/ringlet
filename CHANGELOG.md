@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Profile usage keeps the latest completed session time even when sessions arrive out of order or are still running (#10).
+
 ### Changed
 - The repository moved to github.com/tokenshore/ringlet (#1).
 - crates.io, npm, PyPI and RubyGems releases are published with trusted publishing (OIDC) instead of long-lived tokens.

@@ -309,7 +309,7 @@ impl TelemetryCollector {
             });
         profile_stats.sessions += 1;
         profile_stats.runtime_secs += duration;
-        profile_stats.last_used = session.ended_at;
+        profile_stats.last_used = profile_stats.last_used.max(session.ended_at);
         if let Some(ref tokens) = session.tokens {
             profile_stats.tokens += tokens.clone();
         }
@@ -366,5 +366,118 @@ impl TelemetryCollector {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn session(id: &str, start: &str, duration: Option<u64>) -> Session {
+        let started_at = start.parse::<DateTime<Utc>>().unwrap();
+        Session {
+            session_id: id.into(),
+            profile: "work".into(),
+            agent_id: "codex".into(),
+            provider_id: "self".into(),
+            started_at,
+            ended_at: duration.map(|secs| started_at + std::time::Duration::from_secs(secs)),
+            duration_secs: duration,
+            exit_code: duration.map(|_| 0),
+            source: SessionSource::ProfileRun,
+            model: Some("example".into()),
+            tokens: None,
+            cost: None,
+        }
+    }
+
+    #[test]
+    fn last_used_keeps_the_latest_completed_session() {
+        let latest = session("new", "2026-03-02T12:00:00Z", Some(30));
+        let earlier = session("old", "2026-03-01T12:00:00Z", Some(60));
+        let running = session("running", "2026-03-03T12:00:00Z", None);
+        let mut sessions = [latest, running, earlier];
+        let expected = sessions[0].ended_at;
+
+        for _ in 0..sessions.len() {
+            let stats = TelemetryCollector::aggregate_sessions(&sessions);
+            assert_eq!(stats.by_profile["work"].last_used, expected);
+            sessions.rotate_left(1);
+        }
+    }
+
+    #[test]
+    fn aggregates_usage_by_agent_provider_model_and_date() {
+        let mut first = session("first", "2026-03-01T23:59:50Z", Some(20));
+        first.tokens = Some(TokenUsage {
+            input_tokens: 10,
+            output_tokens: 4,
+            ..Default::default()
+        });
+        first.cost = Some(CostBreakdown {
+            input_cost: 0.25,
+            total_cost: 0.25,
+            ..Default::default()
+        });
+        let second = Session {
+            session_id: "second".into(),
+            ..first.clone()
+        };
+        let other = Session {
+            profile: "test".into(),
+            agent_id: "gemini".into(),
+            provider_id: "proxy".into(),
+            model: None,
+            tokens: Some(TokenUsage {
+                input_tokens: 3,
+                ..Default::default()
+            }),
+            ..session("other", "2026-03-03T12:00:00Z", None)
+        };
+
+        let stats = TelemetryCollector::aggregate_sessions(&[first, other, second]);
+        assert_eq!(stats.total_sessions, 3);
+        assert_eq!(stats.total_runtime_secs, 40);
+        assert_eq!(stats.total_tokens.input_tokens, 23);
+        assert_eq!(stats.total_tokens.output_tokens, 8);
+        assert_eq!(stats.total_cost.unwrap().total_cost, 0.5);
+        assert_eq!(stats.by_agent["codex"].sessions, 2);
+        assert_eq!(stats.by_agent["gemini"].sessions, 1);
+        assert_eq!(stats.by_provider["self"].sessions, 2);
+        assert_eq!(stats.by_provider["proxy"].sessions, 1);
+        assert!(stats.by_provider["proxy"].cost.is_none());
+        assert!(stats.by_profile["test"].last_used.is_none());
+        assert_eq!(stats.by_profile["work"].tokens.total(), 28);
+        assert_eq!(stats.by_model["example"].sessions, 2);
+        assert_eq!(stats.by_date.len(), 2);
+        assert_eq!(stats.by_date["2026-03-02"].sessions, 2);
+        assert_eq!(stats.by_date["2026-03-03"].sessions, 1);
+    }
+
+    #[test]
+    fn recorded_sessions_round_trip_and_keep_last_used() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let paths = RingletPaths {
+            config_dir: dir.path().join("config"),
+            cache_dir: dir.path().join("cache"),
+            data_dir: dir.path().join("data"),
+        };
+        paths.ensure_dirs()?;
+        let collector = TelemetryCollector::new(paths);
+        let done = session("done", "2026-03-02T12:00:00Z", Some(30));
+        let running = session("running", "2026-03-03T12:00:00Z", None);
+        collector.record_session(&done)?;
+        collector.record_session(&running)?;
+
+        let loaded = collector.load_all_sessions()?;
+        assert_eq!(loaded.len(), 2);
+        assert_eq!(loaded[0].session_id, done.session_id);
+        assert_eq!(loaded[0].ended_at, done.ended_at);
+        assert_eq!(loaded[1].session_id, running.session_id);
+        assert!(loaded[1].ended_at.is_none());
+        let saved = collector.load_aggregates()?;
+        assert_eq!(saved.by_profile["work"].last_used, done.ended_at);
+        assert!(saved.total_cost.is_none());
+        Ok(())
     }
 }
