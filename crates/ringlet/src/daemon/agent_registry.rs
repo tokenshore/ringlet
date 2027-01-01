@@ -18,6 +18,35 @@ const BUILTIN_AGENTS: &[(&str, &str)] = &[
     ),
 ];
 
+/// Usage across all profiles configured for one agent.
+#[derive(Clone, Copy, Default)]
+pub struct AgentProfiles {
+    count: usize,
+    last_used: Option<chrono::DateTime<chrono::Utc>>,
+}
+
+/// Collect counts and latest run times in a single scan of the profiles directory.
+pub fn profiles_by_agent(paths: &RingletPaths) -> HashMap<String, AgentProfiles> {
+    let mut profiles = HashMap::<String, AgentProfiles>::new();
+    let profiles_dir = paths.profiles_dir();
+
+    if let Ok(entries) = std::fs::read_dir(&profiles_dir) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.extension().is_some_and(|e| e == "json")
+                && let Ok(content) = std::fs::read_to_string(&path)
+                && let Ok(profile) = serde_json::from_str::<ringlet_core::Profile>(&content)
+            {
+                let summary = profiles.entry(profile.agent_id).or_default();
+                summary.count += 1;
+                summary.last_used = summary.last_used.max(profile.metadata.last_used);
+            }
+        }
+    }
+
+    profiles
+}
+
 /// Agent registry.
 pub struct AgentRegistry {
     agents: HashMap<String, AgentManifest>,
@@ -106,7 +135,7 @@ impl AgentRegistry {
     }
 
     /// Get agent info for all agents.
-    pub fn list_all(&mut self, profile_counts: &HashMap<String, usize>) -> Vec<AgentInfo> {
+    pub fn list_all(&mut self, profiles: &HashMap<String, AgentProfiles>) -> Vec<AgentInfo> {
         let mut infos: Vec<AgentInfo> = self
             .agents
             .values()
@@ -122,17 +151,18 @@ impl AgentRegistry {
                         result
                     });
 
+                let usage = profiles.get(&manifest.id).copied().unwrap_or_default();
                 AgentInfo {
                     id: manifest.id.clone(),
                     name: manifest.name.clone(),
                     installed: detection.installed,
                     version: detection.version,
                     binary_path: detection.binary_path,
-                    profile_count: *profile_counts.get(&manifest.id).unwrap_or(&0),
+                    profile_count: usage.count,
                     default_model: manifest.models.default.clone(),
                     default_provider: manifest.profile.default_provider.clone(),
                     supports_hooks: manifest.supports_hooks,
-                    last_used: None, // TODO: track from telemetry
+                    last_used: usage.last_used,
                 }
             })
             .collect();
@@ -143,7 +173,11 @@ impl AgentRegistry {
     }
 
     /// Get info for a single agent.
-    pub fn get_info(&mut self, id: &str, profile_count: usize) -> Option<AgentInfo> {
+    pub fn get_info(
+        &mut self,
+        id: &str,
+        profiles: &HashMap<String, AgentProfiles>,
+    ) -> Option<AgentInfo> {
         let manifest = self.agents.get(id)?;
         let detection = self.detection_cache.get(id).cloned().unwrap_or_else(|| {
             let result = detect_agent(manifest);
@@ -151,17 +185,18 @@ impl AgentRegistry {
             result
         });
 
+        let usage = profiles.get(id).copied().unwrap_or_default();
         Some(AgentInfo {
             id: manifest.id.clone(),
             name: manifest.name.clone(),
             installed: detection.installed,
             version: detection.version,
             binary_path: detection.binary_path,
-            profile_count,
+            profile_count: usage.count,
             default_model: manifest.models.default.clone(),
             default_provider: manifest.profile.default_provider.clone(),
             supports_hooks: manifest.supports_hooks,
-            last_used: None,
+            last_used: usage.last_used,
         })
     }
 }
@@ -300,4 +335,71 @@ fn which_binary(binary: &str) -> Option<String> {
     }
 
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn list_and_inspect_use_the_most_recent_profile_run() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let paths = RingletPaths {
+            config_dir: dir.path().join("config"),
+            cache_dir: dir.path().join("cache"),
+            data_dir: dir.path().join("data"),
+        };
+        paths.ensure_dirs()?;
+        for (alias, agent, last_used) in [
+            ("new", "codex", Some("2026-05-03T12:00:00Z")),
+            ("old", "codex", Some("2026-05-01T12:00:00Z")),
+            ("unused", "claude", None),
+        ] {
+            let profile = serde_json::json!({
+                "alias": alias,
+                "agent_id": agent,
+                "provider_id": "self",
+                "endpoint_id": "default",
+                "model": "example",
+                "metadata": {
+                    "home": dir.path(),
+                    "created_at": "2026-04-30T12:00:00Z",
+                    "last_used": last_used,
+                }
+            });
+            std::fs::write(
+                paths.profiles_dir().join(format!("{alias}.json")),
+                profile.to_string(),
+            )?;
+        }
+        let mut registry = AgentRegistry::new(&paths)?;
+        // Keep this test independent of locally installed agent binaries.
+        for id in registry.agents.keys() {
+            registry.detection_cache.insert(
+                id.clone(),
+                DetectionResult {
+                    installed: false,
+                    version: None,
+                    binary_path: None,
+                },
+            );
+        }
+
+        let profiles = profiles_by_agent(&paths);
+        let listed = registry.list_all(&profiles);
+        let latest = "2026-05-03T12:00:00Z".parse()?;
+        for (id, count, expected) in [
+            ("codex", 2, Some(latest)),
+            ("claude", 1, None),
+            ("grok", 0, None),
+        ] {
+            let entry = listed.iter().find(|info| info.id == id).unwrap();
+            let inspected = registry.get_info(id, &profiles).unwrap();
+            assert_eq!(entry.profile_count, count);
+            assert_eq!(inspected.profile_count, count);
+            assert_eq!(entry.last_used, expected);
+            assert_eq!(inspected.last_used, expected);
+        }
+        Ok(())
+    }
 }
